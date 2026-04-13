@@ -98,9 +98,13 @@ sealed interface ClangPlatformBuild {
     val flags: Array<String>
 
     // clang -shared -o libcounter.so counter.ll
-    class Linux(name: String) : ClangPlatformBuild {
+    class Linux(name: String, source: File) : ClangPlatformBuild {
         override val libName: String = "lib$name.so"
-        override val flags: Array<String> = TODO("Not yet implemented")
+        override val flags: Array<String> = buildList {
+			add("-shared")
+			add(source.absolutePath)
+			add("-fPIC")
+		}.toTypedArray()
     }
 
     // clang -isysroot ${xcrun --sdk macosx --show-sdk-path} -nostartfiles -nodefaultlibs -dynamiclib counter.ll -lSystem -o libcounter.dylib
@@ -125,7 +129,7 @@ sealed interface ClangPlatformBuild {
     companion object {
         fun from(name: String, source: File) = when (val os = OperatingSystem.current()) {
             OperatingSystem.MAC_OS -> Macos(name, source)
-            OperatingSystem.LINUX -> Linux(name)
+            OperatingSystem.LINUX -> Linux(name, source)
             OperatingSystem.WINDOWS -> Windows(name)
             else -> error("Unsupported OS: ${os.name}")
         }
