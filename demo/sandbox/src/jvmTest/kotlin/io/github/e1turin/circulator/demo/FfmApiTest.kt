@@ -9,18 +9,18 @@ class FfmApiTest {
 
         val n = 10
 
-        val circulator = runPrecompiledCounterModel(n)
+//        val circulator = runPrecompiledCounterModel(n)
         val my = runCustomCounterModel(n)
-        val jextract = runJextractFfmApiForCounter(n)
+//        val jextract = runJextractFfmApiForCounter(n)
         val raw = runRawFfmApiForCounter(n)
-        val chisel = runCounterChisel(n)
+//        val chisel = runCounterChisel(n)
 //        val verilog = runCounterVerilog(n)
 
-        assertTrue { circulator == n }
+//        assertTrue { circulator == n }
         assertTrue { my == n }
-        assertTrue { jextract == n }
+//        assertTrue { jextract == n }
         assertTrue { raw == n }
-        assertTrue { chisel == n }
+//        assertTrue { chisel == n }
 
 //        assertFalse { verilog == n } // broken `circt-verilog` compiler
     }

@@ -249,14 +249,14 @@ internal class ModelClassGenerator(
 
     private fun getTypeForNumBits(numBits: UInt): TypeName = when {
 // TODO: Add setting to configuration for type sign
-//numBits <= 8u -> BYTE
-//numBits <= 16u -> SHORT
-//numBits <= 32u -> INT
-//numBits <= 64u -> LONG
-        numBits <= 8u -> UBYTE
-        numBits <= 16u -> USHORT
-        numBits <= 32u -> UINT
-        numBits <= 64u -> ULONG
+        numBits <= 8u -> BYTE
+        numBits <= 16u -> SHORT
+        numBits <= 32u -> INT
+        numBits <= 64u -> LONG
+//        numBits <= 8u -> UBYTE
+//        numBits <= 16u -> USHORT
+//        numBits <= 32u -> UINT
+//        numBits <= 64u -> ULONG
         else -> throw IllegalArgumentException("Unsupported numBits: $numBits")
     }
 
