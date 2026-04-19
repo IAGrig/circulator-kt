@@ -18,6 +18,7 @@
           "memory",
           "wire"
         ],
+        "use-unsigned-types": false,
         "states": {
           "clkInternal": {
             "open": true,
