@@ -17,6 +17,7 @@ internal class ModelClassGenerator(
     private val internalStateProjections: Boolean = false,
     private val allStateProjectionsOpen: Boolean = false,
     private val allStateProjectionsMutable: Boolean = false,
+    private val useUnsignedTypes: Boolean = false,
 ) {
     private val modelName = modelInfo.name.replaceFirstChar { it.uppercase() }
     private val modelClassName: String = "${modelName}Model"
@@ -247,17 +248,22 @@ internal class ModelClassGenerator(
     }
 
 
-    private fun getTypeForNumBits(numBits: UInt): TypeName = when {
-// TODO: Add setting to configuration for type sign
-//numBits <= 8u -> BYTE
-//numBits <= 16u -> SHORT
-//numBits <= 32u -> INT
-//numBits <= 64u -> LONG
-        numBits <= 8u -> UBYTE
-        numBits <= 16u -> USHORT
-        numBits <= 32u -> UINT
-        numBits <= 64u -> ULONG
-        else -> throw IllegalArgumentException("Unsupported numBits: $numBits")
+    private fun getTypeForNumBits(numBits: UInt): TypeName = if (useUnsignedTypes) {
+        when {
+            numBits <= 8u -> UBYTE
+            numBits <= 16u -> USHORT
+            numBits <= 32u -> UINT
+            numBits <= 64u -> ULONG
+            else -> throw IllegalArgumentException("Unsupported numBits: $numBits")
+        }
+    } else {
+        when {
+            numBits <= 8u -> BYTE
+            numBits <= 16u -> SHORT
+            numBits <= 32u -> INT
+            numBits <= 64u -> LONG
+            else -> throw IllegalArgumentException("Unsupported numBits: $numBits")
+        }
     }
 
     private fun StateInfo.isIoPort(): Boolean {
@@ -291,6 +297,7 @@ internal class GeneratorSettings(
     var internalStateProjections: Boolean = false,
     var allStateProjectionsOpen: Boolean = false,
     var allStateProjectionsMutable: Boolean = false,
+    var useUnsignedTypes: Boolean = false,
 )
 
 internal fun generateFileSpec(modelInfo: ModelInfo, packageName: String, settings: GeneratorSettings.() -> Unit = {}): FileSpec {
@@ -302,7 +309,8 @@ internal fun generateFileSpec(modelInfo: ModelInfo, packageName: String, setting
         settings.openLibraryClass,
         settings.internalStateProjections,
         settings.allStateProjectionsOpen,
-        settings.allStateProjectionsMutable
+        settings.allStateProjectionsMutable,
+        settings.useUnsignedTypes
     )
     return gen.generateFileSpec(packageName)
 }

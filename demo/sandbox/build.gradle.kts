@@ -22,7 +22,7 @@ kotlin {
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         binaries {
             executable(KotlinCompilation.MAIN_COMPILATION_NAME, "counter") {
-                mainClass = "io.github.e1turin.circulator.demo.FfmApiCompareKt"
+                mainClass = "io.github.e1turin.circulator.demo.CrcDemoKt"
             }
         }
     }
@@ -37,6 +37,9 @@ kotlin {
         val commonTest by getting {
             dependencies {
                 implementation(libs.kotlin.test)
+                implementation("io.kotest:kotest-runner-junit5:5.9.1")
+                implementation("io.kotest:kotest-property:5.9.1")
+                implementation("io.kotest:kotest-assertions-core:5.9.1")
             }
         }
         val jvmMain by getting {
@@ -54,29 +57,6 @@ tasks.named("generateKotlinClasses") {
     dependsOn(":sandbox:chisel:runChiselPipeline")
     // requires chisel-verilog utility from custom CIRCT build with slang frontend
     // dependsOn(":sandbox:verilog:runVerilogPipeline")
-}
-
-// setup jextract plugin task
-tasks.jextract {
-    header("${project.projectDir}/src/jvmMain/resources/jextract/counter.h") {
-        targetPackage = "io.github.krakowski.jextract.jextracted"
-    }
-}
-
-tasks.withType<KotlinJvmCompile> {
-    dependsOn(":sandbox:jextract")
-}
-
-java {
-    sourceSets {
-        val jvmMain by getting {
-            // Kakowski's Jextract plugin does not support KMP as I can see
-            // NOTE: there is curious bug with Kotlin srcDirs with Java sources in KMP:
-            //       - https://youtrack.jetbrains.com/issue/KT-66642/KMP-Kotlin-compiler-can-resolve-references-from-Java-code-when-it-should-not
-            val krakowskiJextracted = layout.buildDirectory.dir("generated/sources/jextract/main/java/")
-            java.srcDirs(krakowskiJextracted)
-        }
-    }
 }
 
 // Share config for allowing JVM to access native libraries using the FFM API
@@ -106,4 +86,5 @@ tasks.withType<JavaExec>().configureEach {
 
 tasks.withType<Test>().configureEach {
     setupLibraryPath()
+    useJUnitPlatform()
 }

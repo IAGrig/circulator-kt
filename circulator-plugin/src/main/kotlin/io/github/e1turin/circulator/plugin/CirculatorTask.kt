@@ -52,6 +52,7 @@ public abstract class CirculatorGenerateWrappersTask() : DefaultTask() {
                         .containsAll(listOf(StateType.REGISTER, StateType.WIRE, StateType.MEMORY))
                     allStateProjectionsOpen = cfg.modelOptions.allStatesOpen
                     allStateProjectionsMutable = cfg.modelOptions.allStatesMutable
+                    useUnsignedTypes = cfg.modelOptions.useUnsignedTypes
                 }
                 fs.writeTo(outputDir.get().asFile.toPath())
             }

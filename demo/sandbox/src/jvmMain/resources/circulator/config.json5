@@ -4,9 +4,9 @@
     /* Models in format "<model id>": {<model settings>} .
      * Model id is unused in the current version of Circulator
      */
-    "counter": {
+    "crc": {
       "package": "io.github.e1turin.circulator.demo.sandbox.generated",
-      "state-file": "src/jvmMain/resources/arcilator/counter-states.json",
+      "state-file": "sandbox/src/jvmMain/resources/arcilator/crc-states.json",
       "model": {
         "open": true,
         "all-states-open": true,
@@ -18,6 +18,7 @@
           "memory",
           "wire"
         ],
+        "use-unsigned-types": false,
         "states": {
           "clkInternal": {
             "open": true,
@@ -30,26 +31,52 @@
         "open": true
       }
     },
-    "counter-chisel": {
-      "package": "io.github.e1turin.circulator.demo.chisel.generated",
-      "state-file": "chisel/build/generated/sources/circulator/arcilator/counter/counter-states.json",
-      "model": {
-        "open": true,
-        "all-states-open": true,
-        "all-states-mutable": false,
-        "all-states-type": [
-          "input",
-          "output",
+//    "counter": {
+//      "package": "io.github.e1turin.circulator.demo.sandbox.generated",
+//      "state-file": "sandbox/src/jvmMain/resources/arcilator/counter-states.json",
+//      "model": {
+//        "open": true,
+//        "all-states-open": true,
+//        "all-states-mutable": true,
+//        "all-states-type": [
+//          "input",
+//          "output",
 //          "register",
 //          "memory",
 //          "wire"
-        ],
-//        "states": {}
-      },
-      "library": {
-        "open": true
-      }
-    },
+//        ],
+//        "states": {
+//          "clkInternal": {
+//            "open": true,
+//            "mutable": true,
+//            "access": true
+//          }
+//        }
+//      },
+//      "library": {
+//        "open": true
+//      }
+//    },
+//    "counter-chisel": {
+//      "package": "io.github.e1turin.circulator.demo.chisel.generated",
+//      "state-file": "sandbox/chisel/build/generated/sources/circulator/arcilator/counter/counter-states.json",
+//      "model": {
+//        "open": true,
+//        "all-states-open": true,
+//        "all-states-mutable": false,
+//        "all-states-type": [
+//          "input",
+//          "output",
+////          "register",
+////          "memory",
+////          "wire"
+//        ],
+////        "states": {}
+//      },
+//      "library": {
+//        "open": true
+//      }
+//    },
 //    "counter-verilog": {
 //      "package": "io.github.e1turin.circulator.demo.verilog.generated",
 //      "state-file": "verilog/build/generated/sources/circulator/arcilator/counter/counter-states.json",

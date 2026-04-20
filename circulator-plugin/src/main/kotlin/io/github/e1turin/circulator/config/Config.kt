@@ -53,6 +53,9 @@ public data class ModelOptions(
 
     @SerialName("states")
     public val states: Map<StateName, StateAttributes> = emptyMap(),
+
+    @SerialName("use-unsigned-types")
+    public val useUnsignedTypes: Boolean = false,
 )
 
 public typealias StateName = String
